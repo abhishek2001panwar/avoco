@@ -4,10 +4,10 @@ import Image from 'next/image';
 
 export default function SignatureHeadSpa() {
   const whatsappUrl =
-    "https://wa.me/919187537735?text=Hi%20Avoca%20Whitefield,%20I'd%20like%20to%20book%20the%20Signature%20Head%20Spa%20Ritual";
+    "https://wa.me/919187537735?text=Hi%20Avoca%20Whitefield,%20I'd%20like%20to%20book%20the%20Davines%20Scalp%20Spa%20Ritual";
 
   return (
-    <section className="relative bg-[#FDF8F5] py-24 md:py-32 px-6 overflow-hidden border-b border-[#EADCCE]">
+    <section id="davines" className="relative bg-[#FDF8F5] py-20 sm:py-24 md:py-32 px-4 sm:px-6 overflow-hidden border-b border-[#EADCCE]">
       
       {/* 1. Floating Rosette / Stamp Badge (Top-Left) */}
       <div className="absolute top-10 left-6 sm:left-12 lg:left-24 hidden md:block z-10">
@@ -36,86 +36,86 @@ export default function SignatureHeadSpa() {
       <div className="max-w-4xl mx-auto text-center">
         
         {/* Main Title (font-1 Migra) */}
-        <h2 className="font-1 text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-normal leading-[1.15] text-[#241815] mb-6">
-          <span className="font-1 uppercase tracking-wider text-2xl sm:text-4xl md:text-5xl">NEW</span> Rosemary & Scalp Spa Ritual<br />
+        <h2 className="font-1 text-3xl sm:text-4xl md:text-5xl lg:text-[62px] font-normal leading-[1.15] text-[#241815] mb-6">
+          <span className="font-1 uppercase tracking-wider text-xl sm:text-3xl md:text-4xl">SIGNATURE</span> Davines Scalp & Hair Ritual<br />
           <span className="font-1 italic">by Avoca Whitefield</span>
         </h2>
 
         {/* Descriptive Copy (font-2) */}
-        <p className="font-2 text-[#73615C] text-xs sm:text-sm md:text-[15px] font-light leading-relaxed max-w-2xl mx-auto mb-16 px-4">
-          Stressed? Long week? Tight deadlines? Untie every knot with our signature carrier and essential oil rituals. Combining pure stimulating Rosemary to reduce hair-fall and induce new follicle growth, sleep-inducing Lavender, and sustainable Italian Davines Natural Tech phytoceuticals.
+        <p className="font-2 text-[#73615C] text-xs sm:text-sm md:text-[15px] font-light leading-relaxed max-w-2xl mx-auto mb-12 sm:mb-16 px-2 sm:px-4">
+          Formulated in Parma, Italy, Davines combines 100% paraben- and silicone-free botanical formulas with active phytoceuticals. Experience targeted scalp solutions for thinning hair, seasonal hair fall, dry scalp, and oil rebalancing, infused with antioxidant-rich Amazonian Roucou OI oil.
         </p>
 
         {/* 3. Side-by-Side 2-Column Photo Showcase */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-4xl mx-auto mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 max-w-4xl mx-auto mb-12 sm:mb-16 text-left">
           
-          {/* Option 1 Column: Salon Interior & Scalp Bar */}
+          {/* Option 1 Column: Phytoceutical Scalp Therapy */}
           <div className="flex flex-col items-center">
-            <div className="relative aspect-[4/3] w-full rounded-none overflow-hidden shadow-sm bg-[#F5EDE6] border border-[#EADCCE]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden shadow-xs bg-[#F5EDE6] border border-[#EADCCE]">
               <Image
-                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80"
-                alt="Avoca Salon Interior & Scalp Bar"
+                src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1000&q=80"
+                alt="Davines Natural Tech Scalp Phytoceutical Therapy"
                 fill
-                className="object-cover hover:scale-105 transition-transform duration-700 brightness-[1.02]"
+                className="object-cover hover:scale-105 transition-transform duration-700 brightness-[1.01]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
             
             {/* Caption */}
-            <div className="mt-4 text-center">
+            <div className="mt-3.5 sm:mt-4 text-center">
               <p className="font-3 text-xs font-bold uppercase tracking-wider text-[#241815]">
                 Option 1:
               </p>
               <p className="font-2 text-xs text-[#73615C] mt-0.5 font-light">
-                30min / 1hr Essential Oil Session: <strong className="font-semibold text-[#241815]">without</strong> wash & blow dry
+                Davines Natural Tech Targeted Mask: <strong className="font-semibold text-[#241815]">Phytoceutical Scalp Therapy</strong>
               </p>
             </div>
           </div>
 
-          {/* Option 2 Column: High-Color Salon Wash & Blowout Treatment */}
+          {/* Option 2 Column: Scalp Spa + Purifying Wash & Blowout */}
           <div className="flex flex-col items-center">
-            <div className="relative aspect-[4/3] w-full rounded-none overflow-hidden shadow-sm bg-[#F5EDE6] border border-[#EADCCE]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden shadow-xs bg-[#F5EDE6] border border-[#EADCCE]">
               <Image
-                src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1000&q=85"
-                alt="Davines Scalp Treatment and Finishing Blowdry"
+                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85"
+                alt="Davines Complete Scalp Spa paired with Wash and Thermal Styling"
                 fill
-                className="object-cover hover:scale-105 transition-transform duration-700 brightness-[1.03] contrast-[1.04]"
+                className="object-cover hover:scale-105 transition-transform duration-700 brightness-[1.02] contrast-[1.03]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
-
+            
             {/* Caption */}
-            <div className="mt-4 text-center">
+            <div className="mt-3.5 sm:mt-4 text-center">
               <p className="font-3 text-xs font-bold uppercase tracking-wider text-[#241815]">
                 Option 2:
               </p>
               <p className="font-2 text-xs text-[#73615C] mt-0.5 font-light">
-                Deep Scalp Ritual paired: <strong className="font-semibold text-[#241815]">with</strong> purifying wash & blastdry
+                Complete Scalp Spa ritual paired: <strong className="font-semibold text-[#241815]">with</strong> botanical wash & signature blowout
               </p>
             </div>
           </div>
 
         </div>
 
-        {/* 4. Exact Stacked Dual Button Layout */}
+        {/* 4. Stacked Dual Button Layout */}
         <div className="flex flex-col items-center gap-3 w-full max-w-sm sm:max-w-xs mx-auto">
           
           {/* Top Button: Solid Black */}
           <a
-            href="#services"
-            className="font-3 w-full py-4.5 sm:py-5 bg-[#241815] text-white text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase hover:bg-[#B45338] transition-colors duration-300 shadow-sm flex items-center justify-center"
+            href="#services-grid"
+            className="font-3 w-full py-4 sm:py-4.5 bg-[#241815] text-white text-[11px] font-bold tracking-[0.22em] uppercase hover:bg-[#B45338] transition-colors duration-300 shadow-sm flex items-center justify-center text-center"
           >
-            VIEW THE SERVICE HERE
+            VIEW FULL MENU
           </a>
 
-          {/* Bottom Button: Outlined Cream */}
+          {/* Bottom Button: Outlined */}
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-3 w-full py-4.5 sm:py-5 border-2 border-[#241815] bg-[#FDF8F5] text-[#241815] text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase hover:bg-[#241815] hover:text-white transition-all duration-300 shadow-sm flex items-center justify-center"
+            className="font-3 w-full py-4 sm:py-4.5 border border-[#241815] bg-[#FDF8F5] text-[#241815] text-[11px] font-bold tracking-[0.22em] uppercase hover:bg-[#241815] hover:text-white transition-all duration-300 shadow-xs flex items-center justify-center text-center"
           >
-            BOOK YOUR APPOINTMENT
+            RESERVE ON WHATSAPP
           </a>
 
         </div>
