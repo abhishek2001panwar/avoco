@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+
+
+
+@font-face {
+  font-family: 'font1';
+  src:  url('/fonts/PPMigra-Regular.ttf') format('truetype');
+  font-weight: 500;
+  font-style: bold;
+ 
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@font-face {
+  font-family: 'font2';
+  src: url('/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.ttf') format('truetype');
+  font-style: light;
+ 
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@font-face {
+  font-family: 'font3';
+  src: url('/fonts/font3.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. APPLY TO HTML ELEMENTS                                                 */
+/* -------------------------------------------------------------------------- */
+
+/* Body & Paragraphs default to font2 */
+body, p, span, a, li, button, input {
+  font-family: 'font2';
+}
+
+/* Main Display Headings use font1 */
+h1, h2 {
+  font-family: 'font1' , serif;
+}
+
+/* Subheadings & Section Titles use font3 */
+h3, h4, h5, h6 {
+  font-family: 'font3', sans-serif;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. UTILITY CLASSES (Use anytime in your JSX)                               */
+/* -------------------------------------------------------------------------- */
+
+.font-1 {
+  font-family: 'font1', serif;
+}
+
+.font-2 {
+  font-family: 'font2', sans-serif !important;
+}
+
+.font-3 {
+  font-family: 'font3', sans-serif !important;
+}
+
+/* Global setup */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FDF8F5;
+  color: #241815;
+  overflow-x: hidden;
 }
+
+::selection {
+  background-color: #B45338;
+  color: #ffffff;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Lenis / Locomotive Smooth Scroll Support */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+::-webkit-scrollbar{
+  width: 2px;
+}
+
