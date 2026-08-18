@@ -32,7 +32,7 @@ export default function HeroParallax() {
         className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden"
       >
         {/* Fixed Non-Responsive Image Anchor */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-w-[1440px] w-[1440px] h-[1000px] min-h-[1000px]">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full w-full h-[1000px] min-h-[1000px]">
           <Image
             src="/hero.jpg"
             alt="Avoca Whitefield Salon Team & Atmosphere"

@@ -216,7 +216,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="font-3 w-full py-4 text-center bg-[#241815] text-[#FDF8F5] text-[11px] font-bold tracking-[0.22em] uppercase hover:bg-[#B45338] transition-colors shadow-md"
+                className="font-3 w-full py-4 text-center bg-[#B45338] text-[#FDF8F5] text-[11px] font-bold tracking-[0.22em] uppercase hover:bg-[#ffffff] hover:text-[#B45338] border hover:border-[#B45338] transition-colors shadow-md"
               >
                 BOOK APPOINTMENT (WHATSAPP)
               </a>
