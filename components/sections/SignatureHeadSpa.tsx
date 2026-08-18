@@ -1,16 +1,58 @@
 'use client';
 
 import Image from 'next/image';
+import { motion, type Variants } from 'framer-motion';
+
+const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.14,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const fadeUpText: Variants = {
+  hidden: { opacity: 0, y: 32, filter: 'blur(6px)' },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 1.1, ease: LUXURY_EASE },
+  },
+};
+
+const imageReveal: Variants = {
+  hidden: { opacity: 0, y: 35, scale: 0.96 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 1.2, ease: LUXURY_EASE },
+  },
+};
 
 export default function SignatureHeadSpa() {
   const whatsappUrl =
     "https://wa.me/919187537735?text=Hi%20Avoca%20Whitefield,%20I'd%20like%20to%20book%20the%20Davines%20Scalp%20Spa%20Ritual";
 
   return (
-    <section id="davines" className="relative bg-[#FDF8F5] py-20 sm:py-24 md:py-32 px-4 sm:px-6 overflow-hidden border-b border-[#EADCCE]">
-      
+    <section
+      id="davines"
+      className="relative bg-[#FDF8F5] py-20 sm:py-24 md:py-32 px-4 sm:px-6 overflow-hidden border-b border-[#EADCCE]"
+    >
       {/* 1. Floating Rosette / Stamp Badge (Top-Left) */}
-      <div className="absolute top-10 left-6 sm:left-12 lg:left-24 hidden md:block z-10">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.7, rotate: -15 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+        viewport={{ once: true, margin: '-50px' }}
+        transition={{ duration: 1.2, ease: LUXURY_EASE }}
+        className="absolute top-10 left-6 sm:left-12 lg:left-24 hidden md:block z-10"
+      >
         <a
           href={whatsappUrl}
           target="_blank"
@@ -30,97 +72,122 @@ export default function SignatureHeadSpa() {
             BOOK NOW
           </span>
         </a>
-      </div>
+      </motion.div>
 
-      {/* 2. Main Centered Header Content */}
-      <div className="max-w-4xl mx-auto text-center">
-        
+      {/* 2. Main Centered Header Content with Staggered Fade Up */}
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        className="max-w-4xl mx-auto text-center"
+      >
         {/* Main Title (font-1 Migra) */}
-        <h2 className="font-1 text-3xl sm:text-4xl md:text-5xl lg:text-[62px] font-normal leading-[1.15] text-[#241815] mb-6">
-          <span className="font-1 uppercase tracking-wider text-xl sm:text-3xl md:text-4xl">SIGNATURE</span> Davines Scalp & Hair Ritual<br />
+        <motion.h2
+          variants={fadeUpText}
+          className="font-1 text-3xl sm:text-4xl md:text-5xl lg:text-[62px] font-normal leading-[1.15] text-[#241815] mb-6"
+        >
+          <span className="font-1 uppercase tracking-wider text-xl sm:text-3xl md:text-4xl">
+            SIGNATURE
+          </span>{' '}
+          Davines Scalp & Hair Ritual<br />
           <span className="font-1 italic">by Avoca Whitefield</span>
-        </h2>
+        </motion.h2>
 
         {/* Descriptive Copy (font-2) */}
-        <p className="font-2 text-[#73615C] text-xs sm:text-sm md:text-[15px] font-light leading-relaxed max-w-2xl mx-auto mb-12 sm:mb-16 px-2 sm:px-4">
-          Formulated in Parma, Italy, Davines combines 100% paraben- and silicone-free botanical formulas with active phytoceuticals. Experience targeted scalp solutions for thinning hair, seasonal hair fall, dry scalp, and oil rebalancing, infused with antioxidant-rich Amazonian Roucou OI oil.
-        </p>
+        <motion.p
+          variants={fadeUpText}
+          className="font-2 text-[#73615C] text-xs sm:text-sm md:text-[15px] font-light leading-relaxed max-w-2xl mx-auto mb-12 sm:mb-16 px-2 sm:px-4"
+        >
+          Formulated in Parma, Italy, Davines combines 100% paraben- and silicone-free botanical
+          formulas with active phytoceuticals. Experience targeted scalp solutions for thinning hair,
+          seasonal hair fall, dry scalp, and oil rebalancing, infused with antioxidant-rich Amazonian
+          Roucou OI oil.
+        </motion.p>
 
-        {/* 3. Side-by-Side 2-Column Photo Showcase */}
+        {/* 3. Side-by-Side 2-Column Photo Showcase (Clean Image Layout, No Card Box Wrapper) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 max-w-4xl mx-auto mb-12 sm:mb-16 text-left">
           
           {/* Option 1 Column: Phytoceutical Scalp Therapy */}
-          <div className="flex flex-col items-center">
+          <motion.div variants={imageReveal} className="flex flex-col items-center group">
             <div className="relative aspect-[4/3] w-full overflow-hidden shadow-xs bg-[#F5EDE6] border border-[#EADCCE]">
               <Image
                 src="/about.jpg"
                 alt="Davines Natural Tech Scalp Phytoceutical Therapy"
                 fill
-                className="object-cover hover:scale-105 transition-transform duration-700 brightness-[1.01]"
+                className="object-cover group-hover:scale-105 transition-transform duration-700 brightness-[1.01]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
-            
+
             {/* Caption */}
             <div className="mt-3.5 sm:mt-4 text-center">
               <p className="font-3 text-xs font-bold uppercase tracking-wider text-[#241815]">
                 Option 1:
               </p>
               <p className="font-2 text-xs text-[#73615C] mt-0.5 font-light">
-                Davines Natural Tech Targeted Mask: <strong className="font-semibold text-[#241815]">Phytoceutical Scalp Therapy</strong>
+                Davines Natural Tech Targeted Mask:{' '}
+                <strong className="font-semibold text-[#241815]">Phytoceutical Scalp Therapy</strong>
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Option 2 Column: Scalp Spa + Purifying Wash & Blowout */}
-          <div className="flex flex-col items-center">
+          <motion.div variants={imageReveal} className="flex flex-col items-center group">
             <div className="relative aspect-[4/3] w-full overflow-hidden shadow-xs bg-[#F5EDE6] border border-[#EADCCE]">
               <Image
                 src="/about1.jpg"
                 alt="Davines Complete Scalp Spa paired with Wash and Thermal Styling"
                 fill
-                className="object-cover hover:scale-105 transition-transform duration-700 brightness-[1.02] contrast-[1.03]"
+                className="object-cover group-hover:scale-105 transition-transform duration-700 brightness-[1.02] contrast-[1.03]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
-            
+
             {/* Caption */}
             <div className="mt-3.5 sm:mt-4 text-center">
               <p className="font-3 text-xs font-bold uppercase tracking-wider text-[#241815]">
                 Option 2:
               </p>
               <p className="font-2 text-xs text-[#73615C] mt-0.5 font-light">
-                Complete Scalp Spa ritual paired: <strong className="font-semibold text-[#241815]">with</strong> botanical wash & signature blowout
+                Complete Scalp Spa ritual paired:{' '}
+                <strong className="font-semibold text-[#241815]">with</strong> botanical wash &
+                signature blowout
               </p>
             </div>
-          </div>
+          </motion.div>
 
         </div>
 
-        {/* 4. Stacked Dual Button Layout (One Orange, One White) */}
-        <div className="flex flex-col items-center gap-3 w-full max-w-sm sm:max-w-xs mx-auto">
-          
+        {/* 4. Stacked Dual Button Layout (Matching Previous Dimensions & Styling) */}
+        <motion.div
+          variants={fadeUpText}
+          className="flex flex-col items-center gap-3 w-full max-w-sm sm:max-w-xs mx-auto"
+        >
           {/* Top Button: Primary Terracotta Orange */}
-          <a
+          <motion.a
             href="#services-grid"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             className="font-3 w-full py-4 sm:py-4.5 bg-[#B45338] text-white text-[11px] font-bold tracking-[0.22em] uppercase rounded-md border border-[#B45338] hover:bg-white hover:text-[#B45338] transition-colors duration-300 shadow-sm flex items-center justify-center text-center"
           >
             VIEW FULL MENU
-          </a>
+          </motion.a>
 
           {/* Bottom Button: Clean White Background */}
-          <a
+          <motion.a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             className="font-3 w-full py-4 sm:py-4.5 bg-white text-[#B45338] text-[11px] font-bold tracking-[0.22em] uppercase rounded-md border border-[#B45338] hover:bg-[#B45338] hover:text-white transition-colors duration-300 shadow-sm flex items-center justify-center text-center"
           >
             RESERVE ON WHATSAPP
-          </a>
+          </motion.a>
+        </motion.div>
 
-        </div>
-
-      </div>
+      </motion.div>
     </section>
   );
 }
