@@ -1,25 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { Play, Pause, ArrowUpRight } from 'lucide-react';
 
 interface ServiceItem {
   id: string;
   name: string;
   category: string;
   badge?: 'TRENDING' | 'SIGNATURE' | 'POPULAR';
-  imageSrc: string;
+  videoSrc?: string;
+  posterSrc: string;
   imageAlt: string;
   desc: string;
 }
 
 const CATEGORIES = [
-  { id: 'hair', label: 'Hair' },
-  { id: 'nails', label: 'Nails & Mani-Pedi' },
-  { id: 'skin', label: 'Skin & Facials' },
-  { id: 'body', label: 'Massages & Exfoliation' },
-  { id: 'bridal', label: 'Bridal & Makeup' },
+  { id: 'hair', label: 'Hair Sculpting', count: '03' },
+  { id: 'nails', label: 'Nail Couture', count: '03' },
+  { id: 'skin', label: 'Skin', count: '03' },
+  { id: 'body', label: 'Body Rituals', count: '03' },
+ 
+   { id: 'beauty', label: 'Beauty Essentials', count: '03' },
 ];
 
 const SERVICES: ServiceItem[] = [
@@ -29,186 +31,281 @@ const SERVICES: ServiceItem[] = [
     category: 'hair',
     name: 'Creative Director Haircut',
     badge: 'POPULAR',
-    imageSrc: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_6438.MOV.mp4',
+    posterSrc: '/hair1.JPG',
     imageAlt: 'Avoca Creative Director Precision Haircut',
-    desc: 'Consultation analyzing face shape and texture, customized cut, wash & blowdry finish.',
+    desc: 'Facial contour analysis, customized architecture cut, Davines wash & blowout.',
   },
   {
     id: 'hair-2',
     category: 'hair',
     name: 'French Balayage',
     badge: 'TRENDING',
-    imageSrc: 'https://robpeetoom.com/cdn/shop/files/SIGNATUREBLOWOUT-Screenshot_2024-04-17_at_13.18.30.png?v=1713352751&width=640',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_1321.MOV.mp4',
+    posterSrc: '/hair1.HEIC',
     imageAlt: 'Seamless Sun-Kissed French Balayage',
-    desc: 'Hand-painted dimensional blending with custom gloss toner and long-lasting shine lock.',
+    desc: 'Freehand dimensional micro-painting with custom gloss toner and UV shine lock.',
   },
   {
     id: 'hair-3',
     category: 'hair',
     name: 'Davines Scalp & Hair Spa',
     badge: 'SIGNATURE',
-    imageSrc: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_1190.MOV.mp4',
+    posterSrc: '/hair3.jpg',
     imageAlt: 'Davines Italian Botanical Scalp Ritual',
-    desc: 'Natural Tech & Essential phytoceuticals for scalp longevity, hair thinning, and deep repair.',
-  },
-  {
-    id: 'hair-4',
-    category: 'hair',
-    name: 'QOD Max Prime Smoothing',
-    badge: 'TRENDING',
-    imageSrc: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=85',
-    imageAlt: 'QOD Max Prime Brazilian Smoothing',
-    desc: 'Brazilian protein alignment therapy delivering total frizz elimination and mirror-like glass hair.',
+    desc: 'Italian Natural Tech phytoceuticals targeting hair longevity, density, and follicle renewal.',
   },
 
-  // ---------------- 2. NAILS & MANI-PEDI ----------------
+  // ---------------- 2. NAILS ----------------
   {
     id: 'nail-1',
     category: 'nails',
-    name: 'Polygel & Acrylic Nail Extensions',
+    name: 'Polygel & Chrome Extensions',
     badge: 'TRENDING',
-    imageSrc: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_0636.MOV.mp4',
+    posterSrc: '/nail1.jpg',
     imageAlt: 'Avoca Custom 3D Nail Art & Chrome Extensions',
-    desc: 'Bespoke Acrylic, Gel, Chrome, Ombre, Reflective Glitter, Diamond Cat Eye & 3D Nail Art.',
+    desc: 'Sculpted Polygel, Korean Chrome, Velvet Cat Eye & precision 3D nail artistry.',
   },
   {
     id: 'nail-2',
     category: 'nails',
-    name: '7-Step Marine Sea-Algae Mani-Pedi',
+    name: '7-Step Marine Sea-Algae Spa',
     badge: 'SIGNATURE',
-    imageSrc: 'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_0556.MOV.mp4',
+    posterSrc: '/nail2.jpg',
     imageAlt: 'World First Marine Sea-Algae Pedicure',
-    desc: 'Purifying crystal soak, Dead Sea mineral salts, ocean exfoliating scrub, marine sea pack & serum.',
+    desc: 'Crystal soak, Dead Sea mineral exfoliation, marine sea-pack and cold-pressed oil massage.',
   },
   {
     id: 'nail-3',
     category: 'nails',
-    name: 'Sugar Spa Pedicure',
+    name: 'Sugar Spa Emulsifying Pedicure',
     badge: 'POPULAR',
-    imageSrc: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_0603.MOV.mp4',
+    posterSrc: '/nail3.jpg',
     imageAlt: 'Sugar Scrub Emulsifying Foot Spa',
-    desc: 'Sugar crystals emulsify into essential oils: Lavender Mint, Milk & Honey, or Mandarin Mango.',
-  },
-  {
-    id: 'nail-4',
-    category: 'nails',
-    name: 'Ice-Cream 6-Step Spa',
-    imageSrc: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=85',
-    imageAlt: 'Ice-Cream Playful Softening Mani-Pedi',
-    desc: 'Playful 6-step softening therapy: salt, cleanser, mallow, scrub, mask, and rich hydrating cream.',
+    desc: 'Sugar micro-crystals emulsifying into Mandarin Mango & Lavender pure essential oils.',
   },
 
-  // ---------------- 3. SKIN & FACIALS ----------------
+  // ---------------- 3. SKIN ----------------
   {
     id: 'skin-1',
     category: 'skin',
-    name: 'Casmara 24K Gold Brightening Facial',
+    name: 'Casmara 24K Gold Brightening',
     badge: 'SIGNATURE',
-    imageSrc: 'https://images.unsplash.com/photo-1512290900672-1f02a0a8ffb2?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_9123.MOV.mp4',
+    posterSrc: 'https://images.unsplash.com/photo-1512290900672-1f02a0a8ffb2?auto=format&fit=crop&w=800&q=85',
     imageAlt: 'Casmara 24 Carat Gold Brightening Facial',
-    desc: 'Multi-vitamin formula with 24-carat gold peel-off mask restoring immediate youth and luminosity.',
+    desc: 'Multi-vitamin cellular infusion with pure 24K gold peel-off mask for instant radiance.',
   },
   {
     id: 'skin-2',
     category: 'skin',
-    name: 'Casmara Pure Oxygen Purifying Facial',
+    name: 'Casmara Pure Oxygen Purifying',
     badge: 'TRENDING',
-    imageSrc: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_9260.MOV.mp4',
+    posterSrc: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=85',
     imageAlt: 'Cellular Pure Oxygen Face Detox',
-    desc: 'Triples cell activity and oxygenation, deeply purifying congested and pollution-stressed skin.',
+    desc: 'Active oxygen micro-bubbles clearing environmental pollution and congested pores.',
   },
   {
     id: 'skin-3',
     category: 'skin',
-    name: 'Casmara Ocean Miracle Anti-Aging',
-    imageSrc: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85',
-    imageAlt: 'Eco-natural Marine Collagen Anti-Aging Ritual',
-    desc: 'Eco-natural marine active ingredients stimulating collagen and elastin synthesis for firm, lifted skin.',
-  },
-  {
-    id: 'skin-4',
-    category: 'skin',
-    name: 'O3+ White Brightening & Seaweed Ritual',
+    name: 'O3+ White Brightening Ritual',
     badge: 'POPULAR',
-    imageSrc: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_9134.MOV.mp4',
+    posterSrc: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=85',
     imageAlt: 'O3 Plus Marine Antioxidant Skin Brightening',
-    desc: 'Marine algae and antioxidant-rich infusions that even skin tone, detoxify, and restore moisture.',
+    desc: 'Antioxidant marine concentrates that even skin tone, restore elasticity, and seal moisture.',
   },
 
-  // ---------------- 4. MASSAGES & EXFOLIATION ----------------
+  // ---------------- 4. BODY ----------------
   {
     id: 'body-1',
     category: 'body',
-    name: 'Rosemary Oil Scalp Massage',
+    name: 'Rosemary Scalp Micro-Therapy',
     badge: 'TRENDING',
-    imageSrc: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_9131.MOV.mp4',
+    posterSrc: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=85',
     imageAlt: 'Stimulating Rosemary Essential Oil Scalp Therapy',
-    desc: 'Targeted hair-fall reduction and microcirculation therapy with pure stimulating rosemary essential oil.',
+    desc: 'Targeted hair-fall reduction and follicle stimulation with pure steam-distilled rosemary oil.',
   },
   {
     id: 'body-2',
     category: 'body',
-    name: 'Lavender Oil Sleep Therapy Massage',
+    name: 'Lavender Deep Sleep Massage',
     badge: 'POPULAR',
-    imageSrc: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_9111.MOV.mp4',
+    posterSrc: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=85',
     imageAlt: 'Relaxing Lavender Head, Neck & Shoulder Massage',
-    desc: 'Pure soothing lavender essential oil massage untying tight knots across head, neck, and shoulders.',
+    desc: 'Deep tissue acupressure across neck, traps, and temples to relieve physical fatigue.',
   },
   {
     id: 'body-3',
     category: 'body',
-    name: 'Shimmer Than A Highlighter Polishing',
+    name: 'Full Body Polishing & Glow',
     badge: 'SIGNATURE',
-    imageSrc: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=85',
+    videoSrc: 'https://hsrtiles.in/wp-content/uploads/2026/08/IMG_9110.MOV.mp4',
+    posterSrc: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=85',
     imageAlt: 'Full Body Exfoliation and Polishing',
-    desc: 'Full body deep cleansing and crystal exfoliation especially recommended for radiant bridal skin.',
-  },
-  {
-    id: 'body-4',
-    category: 'body',
-    name: 'Back Stunner De-Tan Therapy',
-    imageSrc: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=85',
-    imageAlt: 'Sugar Scrub and Back De-Tan Pack',
-    desc: 'De-tanning mask paired with an emulsifying sugar scrub to renew dry, dull back skin.',
+    desc: 'Full body botanical exfoliation and silk butter application for deep bridal radiance.',
   },
 
-  // ---------------- 5. BRIDAL & MAKEUP ----------------
+  // ---------------- 5. BRIDAL ----------------
   {
     id: 'bridal-1',
-    category: 'bridal',
-    name: 'Engagement, Wedding & Reception Look',
+    category: 'beauty',
+    name: 'Wedding & Reception Glam',
     badge: 'SIGNATURE',
-    imageSrc: 'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=85',
+    videoSrc: '/last.JPG',
+    posterSrc: '/last.JPG',
     imageAlt: 'Avoca Bespoke Bridal Makeup & Hair Artistry',
-    desc: 'Thoughtfully curated bridal artistry with luxury HD formulations, hair extensions, and timeless detailing.',
+    desc: 'Luxury HD waterproof formulas, bespoke hair structuring, lash extensions, and draping.',
   },
   {
     id: 'bridal-2',
-    category: 'bridal',
-    name: 'Haldi & Mehendi Looks',
+    category: 'beauty',
+    name: 'Haldi & Mehendi Soft-Glam',
     badge: 'TRENDING',
-    imageSrc: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85',
+    videoSrc: '/last2.JPG',
+    posterSrc: '/last2.JPG',
     imageAlt: 'Fresh Dewy Haldi and Long-Wear Mehendi Glam',
-    desc: 'Fresh, radiant, and minimal soft-glam designed to glow through long celebrations and turmeric.',
+    desc: 'Sweat-resistant dewy glass-skin aesthetic tailored for daytime ceremonies.',
   },
   {
     id: 'bridal-3',
-    category: 'bridal',
-    name: 'Saree Draping & Hair Styling',
-    imageSrc: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=85',
-    imageAlt: 'Precision Silk Saree Draping and Party Hair',
-    desc: 'Precision silk pleating, secure draping, and tailored thermal hair styling.',
-  },
-  {
-    id: 'bridal-4',
-    category: 'bridal',
-    name: 'Makeup & Hair Styling (Non-Bridal)',
+    category: 'beauty',
+    name: 'Occasion Hair & Party Glam',
     badge: 'POPULAR',
-    imageSrc: 'https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?auto=format&fit=crop&w=800&q=85',
+    videoSrc: '/last3.JPG',
+    posterSrc: '/last3.JPG',
     imageAlt: 'Tailored Non-Bridal Occasion Makeup',
-    desc: 'Complete evening glam experience customized to your outfit, skin profile, and party vibe.',
+    desc: 'Thermal texture waves, statement eyes, and bespoke styling curated for cocktail evenings.',
   },
 ];
+
+function ServiceCard({ item, index }: { item: ServiceItem; index: number }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const hasVideo = Boolean(item.videoSrc);
+
+  const togglePlay = (e: React.MouseEvent) => {
+    if (!hasVideo || !videoRef.current) return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      videoRef.current.play();
+      setIsPlaying(true);
+    }
+  };
+
+  const bookingUrl = `https://wa.me/919187537735?text=Hi%20Avoca%20Whitefield,%20I'd%20like%20to%20inquire%20about%20${encodeURIComponent(
+    item.name
+  )}`;
+
+  return (
+    <div className="group relative flex flex-col bg-white border border-[#241815]/10 hover:border-[#B45338] transition-all duration-500 hover:shadow-xl">
+      
+      {/* 9:16 Visual Container */}
+      <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#241815]">
+        
+        {/* Top Floating Badge Bar */}
+        <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+          {/* <span className="text-[10px] font-mono tracking-widest text-white/70 bg-[#241815]/60 backdrop-blur-md px-2.5 py-1">
+            0{index + 1}
+          </span>
+          {item.badge && (
+            <span className="bg-[#B45338] text-white px-2.5 py-1 text-[8.5px] font-bold tracking-[0.2em] uppercase font-3 shadow-sm">
+              {item.badge}
+            </span>
+          )} */}
+        </div>
+
+        {/* Media */}
+        {hasVideo ? (
+          <video
+            ref={videoRef}
+            src={item.videoSrc}
+            poster={item.posterSrc}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover rounded-md object-center group-hover:scale-105 transition-transform duration-700 brightness-[0.93]"
+          />
+        ) : (
+          <Image
+            src={item.posterSrc}
+            alt={item.imageAlt}
+            fill
+            className="object-cover object-center rounded-md group-hover:scale-105 transition-transform duration-700 brightness-[0.96]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
+        )}
+
+        {/* Cinematic Vignette */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#241815] via-[#241815]/20 to-transparent pointer-events-none" />
+
+        {/* Video Control */}
+        {hasVideo && (
+          <button
+            onClick={togglePlay}
+            aria-label={isPlaying ? 'Pause Video' : 'Play Video'}
+            className="absolute bottom-5 left-5 z-20 w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-white hover:bg-[#B45338] transition-all"
+          >
+            {isPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5" />}
+          </button>
+        )}
+
+        {/* Floating Arrow Trigger */}
+        <a
+          href={bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute bottom-5 right-5 z-20 w-10 h-10 rounded-full bg-white text-[#241815] flex items-center justify-center group-hover:bg-[#B45338] group-hover:text-white transition-colors duration-300 shadow-md"
+        >
+          <ArrowUpRight className="w-4 h-4" />
+        </a>
+
+        {/* Integrated Card Title on Media */}
+        {/* <div className="absolute bottom-5 left-5 right-18 z-10 text-left pointer-events-none">
+          <h3 className="font-1 text-xl sm:text-2xl text-white font-normal leading-tight">
+            {item.name}
+          </h3>
+        </div> */}
+
+      </div>
+
+      {/* Structured Card Footer */}
+      <div className="p-5 flex flex-col justify-between flex-1 bg-white">
+        {/* <p className="font-2 text-xs text-[#73615C] font-light leading-relaxed mb-4 line-clamp-2">
+          {item.desc}
+        </p> */}
+
+        <div className="pt-3  border-[#EADCCE] flex items-center justify-between">
+          <span className="font-3 text-[9px] uppercase tracking-[0.25em] text-[#73615C]">
+            Consultation Included
+          </span>
+          <a
+            href={bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-3 text-[10px] uppercase tracking-[0.2em] font-bold text-[#B45338] hover:text-[#241815] transition-colors"
+          >
+            RESERVE →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  );
+}
 
 export default function EditorialServices() {
   const [activeTab, setActiveTab] = useState('hair');
@@ -218,23 +315,28 @@ export default function EditorialServices() {
   return (
     <section
       id="services-grid"
-      className="w-full bg-[#FDF8F5] py-10 px-4 sm:px-8 md:px-12 lg:px-16 border-b border-[#EADCCE] overflow-hidden"
+      className="w-full bg-[#FDF8F5] py-20 lg:py-28 px-4 sm:px-8 md:px-12 lg:px-16 border-b border-[#EADCCE]"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-8xl mx-auto">
         
-        {/* Responsive Section Header */}
-        <div className="mb-6 sm:mb-10 lg:mb-12 text-left">
-          <span className="font-3 text-[9px] sm:text-[10px] md:text-xs tracking-[0.25em] sm:tracking-[0.3em] uppercase text-[#B45338] font-bold block mb-1.5 sm:mb-2">
-            A Bespoke Salon Experience • Siddapura, Whitefield
-          </span>
-          <h2 className="font-1 text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#241815] font-normal tracking-tight">
-            Services
-          </h2>
+        {/* Editorial Minimal Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16 gap-6 pb-6 border-b border-[#241815]/15">
+          <div>
+            <span className="font-3 text-[10px] tracking-[0.3em] uppercase text-[#B45338] font-bold block mb-2">
+              Siddapura, Whitefield • Salon & Spa
+            </span>
+            <h2 className="font-1 text-4xl sm:text-5xl lg:text-6xl text-[#241815] font-normal tracking-tight">
+              Selected <span className="font-1 italic">Services</span>
+            </h2>
+          </div>
+          <p className="font-2 text-xs sm:text-sm text-[#73615C] font-light max-w-sm">
+            Curated rituals powered by Italian Davines phytoceuticals, Spanish Casmara oxygen formulations, and bespoke artistry.
+          </p>
         </div>
 
-        {/* Mobile Swipeable Tab Bar */}
-        <div className="relative w-full border-b border-[#EADCCE] pb-2 sm:pb-3 mb-8 sm:mb-10">
-          <div className="flex items-center gap-4 sm:gap-8 md:gap-10 overflow-x-auto overflow-y-hidden scrollbar-none touch-pan-x scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0">
+        {/* Architectural Tab System */}
+        <div className="mb-12 lg:mb-14 overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div className="inline-flex items-center gap-1 border-b border-[#241815]/15 min-w-full sm:min-w-0">
             {CATEGORIES.map((cat) => {
               const isActive = activeTab === cat.id;
 
@@ -242,15 +344,26 @@ export default function EditorialServices() {
                 <button
                   key={cat.id}
                   onClick={() => setActiveTab(cat.id)}
-                  className={`font-2 text-xs sm:text-sm md:text-base transition-all duration-300 relative pb-2 sm:pb-3 whitespace-nowrap cursor-pointer flex-shrink-0 ${
-                    isActive
-                      ? 'text-[#241815] font-medium'
-                      : 'text-[#73615C] hover:text-[#241815] font-light'
+                  className={`group relative pb-4 px-3 sm:px-6 flex items-center gap-2 cursor-pointer transition-all ${
+                    isActive ? 'text-[#241815]' : 'text-[#73615C] hover:text-[#241815]'
                   }`}
                 >
-                  {cat.label}
+                  <span className="font-1 text-base sm:text-lg whitespace-nowrap">
+                    {cat.label}
+                  </span>
+                  {/* <span
+                    className={`font-mono text-[9px] px-1.5 py-0.5 transition-colors ${
+                      isActive
+                        ? 'bg-[#B45338] text-white'
+                        : 'bg-[#EADCCE]/60 text-[#73615C] group-hover:bg-[#EADCCE]'
+                    }`}
+                  >
+                    {cat.count}
+                  </span> */}
+
+                  {/* Active Border Indicator */}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#B45338] animate-in fade-in duration-300" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#B45338]" />
                   )}
                 </button>
               );
@@ -258,76 +371,31 @@ export default function EditorialServices() {
           </div>
         </div>
 
-        {/* Fluid Responsive Grid (1 col mobile, 2 col tablet, 4 col desktop) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-8">
-          {filteredServices.map((item) => {
-            const bookingUrl = `https://wa.me/919187537735?text=Hi%20Avoca%20Whitefield,%20I'd%20like%20to%20inquire%20about%20${encodeURIComponent(
-              item.name
-            )}`;
-
-            return (
-              <a
-                key={item.id}
-                href={bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col cursor-pointer bg-white/40 sm:bg-transparent p-3 sm:p-0 rounded-none sm:rounded-none border border-[#EADCCE]/60 sm:border-none shadow-xs sm:shadow-none transition-all duration-300 hover:-translate-y-0.5"
-              >
-                {/* Image Container with Badge */}
-                <div className="relative aspect-[4/3] sm:aspect-square w-full overflow-hidden bg-[#F5EDE6] border border-[#EADCCE]">
-                  
-                  {/* Badge */}
-                  {item.badge && (
-                    <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 bg-white/95 backdrop-blur-sm px-2 sm:px-2.5 py-0.5 sm:py-1 text-[8px] sm:text-[9px] font-bold tracking-widest uppercase font-3 text-[#241815] shadow-xs">
-                      {item.badge}
-                    </div>
-                  )}
-
-                  {/* Photo */}
-                  <Image
-                    src={item.imageSrc}
-                    alt={item.imageAlt}
-                    fill
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700 brightness-[0.98]"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-
-                  {/* Hover Arrow Icon */}
-                  <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 text-[#241815] flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 shadow-md">
-                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B45338]" />
-                  </div>
-                </div>
-
-                {/* Details */}
-                <div className="mt-3 sm:mt-4 flex flex-col flex-1 justify-between">
-                  <div>
-                    <h3 className="font-1 text-base sm:text-lg md:text-xl text-[#241815] group-hover:text-[#B45338] transition-colors leading-snug">
-                      {item.name}
-                    </h3>
-                    <p className="font-2 text-[11px] sm:text-xs text-[#73615C] font-light mt-1 line-clamp-2 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              </a>
-            );
-          })}
+        {/* 3-Card High-End Gallery */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+          {filteredServices.map((item, index) => (
+            <ServiceCard key={item.id} item={item} index={index} />
+          ))}
         </div>
 
-        {/* Responsive Bottom Consultation CTA */}
-        <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-[#EADCCE] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-2 text-xs sm:text-sm text-[#73615C] font-light text-center sm:text-left max-w-xl">
-            Looking for a customized hair transformation, bridal package, or private scalp therapy?
-          </p>
+        {/* Footer Bar */}
+        {/* <div className="mt-16 pt-8 border-t border-[#EADCCE] flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <span className="w-2 h-2 rounded-full bg-[#B45338] animate-pulse" />
+            <span className="font-2 text-xs text-[#73615C] font-light">
+              Appointments strictly scheduled on WhatsApp for 1-on-1 consultations
+            </span>
+          </div>
+
           <a
             href="https://wa.me/919187537735?text=Hi%20Avoca%20Whitefield,%20I'd%20like%20a%20Full%20Custom%20Consultation"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-3 w-full sm:w-auto text-center px-6 sm:px-8 py-3 sm:py-3.5 bg-[#241815] text-white text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-[#B45338] transition-colors duration-300 shadow-sm whitespace-nowrap"
+            className="font-3 px-8 py-3.5 bg-[#241815] text-white text-[10px] tracking-[0.25em] uppercase hover:bg-[#B45338] transition-colors duration-300 shadow-sm"
           >
-            CONSULT OUR DIRECTORS
+            FULL SALON MENU ON WHATSAPP
           </a>
-        </div>
+        </div> */}
 
       </div>
     </section>

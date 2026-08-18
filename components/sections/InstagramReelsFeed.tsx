@@ -37,21 +37,21 @@ const INSTA_POSTS: InstagramPost[] = [
   {
     id: 1,
     type: 'reel',
-    posterSrc: 'https://robpeetoom.com/cdn/shop/files/EXTENSIONS-RP11595.jpg?v=1713345777&width=960',
+    posterSrc: '/insta1.jpg',
     postUrl: 'https://www.instagram.com/avocawhitefield.bangalore/reel/Db5tRSazkWW/',
   },
   {
     id: 2,
     type: 'reel',
     videoSrc: 'https://assets.mixkit.co/videos/preview/mixkit-stylist-washing-hair-of-a-woman-in-a-salon-41549-large.mp4',
-    posterSrc: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=85',
+    posterSrc: '/insta2.jpg',
     postUrl: 'https://www.instagram.com/avocawhitefield.bangalore/reel/Dbzza4vzsru/',
   },
   {
     id: 3,
     type: 'reel',
     videoSrc: 'https://assets.mixkit.co/videos/preview/mixkit-blow-drying-hair-of-a-woman-in-a-salon-41550-large.mp4',
-    posterSrc: 'https://images.unsplash.com/photo-1560869713-7d0a29430803?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aGFpciUyMHNhbG9vbnxlbnwwfHwwfHx8MA%3D%3D',
+    posterSrc: '/insta3.jpg',
     postUrl: 'https://www.instagram.com/avocawhitefield.bangalore/reel/DbdY_JpzCkx/',
   },
   {

@@ -209,7 +209,7 @@ export default function DryBarAndBrows() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-3 block w-full text-center py-3.5 sm:py-4 bg-[#241815] text-white text-[10px] sm:text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-[#B45338] transition-colors duration-300 shadow-md active:scale-[0.99]"
+                  className="font-3 block w-full text-center py-3.5 sm:py-4 bg-[#B45338] text-white text-[10px] sm:text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-[#ffffff] hover:text-[#B45338] hover:border hover:border-[#B45338] transition-colors duration-300 rounded-sm active:scale-[0.99]"
                 >
                   BOOK NOW
                 </a>
@@ -220,7 +220,7 @@ export default function DryBarAndBrows() {
           {/* RIGHT COLUMN: Image Showcase */}
           <div className="w-full relative overflow-hidden shadow-xl border border-[#EADCCE] group bg-[#EADCCE] aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:h-full min-h-[280px] sm:min-h-[380px]">
             <Image
-              src="https://robpeetoom.com/cdn/shop/files/2024_RPDH_lowres41-Edit.jpg?v=1732882142&width=1024"
+              src="/interior1.jpg"
               alt="Avoca Wash Basin Lounge and Botanical Wall"
               fill
               priority

@@ -53,7 +53,7 @@ export default function SignatureHeadSpa() {
           <div className="flex flex-col items-center">
             <div className="relative aspect-[4/3] w-full overflow-hidden shadow-xs bg-[#F5EDE6] border border-[#EADCCE]">
               <Image
-                src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1000&q=80"
+                src="/about.jpg"
                 alt="Davines Natural Tech Scalp Phytoceutical Therapy"
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-700 brightness-[1.01]"
@@ -76,7 +76,7 @@ export default function SignatureHeadSpa() {
           <div className="flex flex-col items-center">
             <div className="relative aspect-[4/3] w-full overflow-hidden shadow-xs bg-[#F5EDE6] border border-[#EADCCE]">
               <Image
-                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85"
+                src="/about1.jpg"
                 alt="Davines Complete Scalp Spa paired with Wash and Thermal Styling"
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-700 brightness-[1.02] contrast-[1.03]"
@@ -97,23 +97,23 @@ export default function SignatureHeadSpa() {
 
         </div>
 
-        {/* 4. Stacked Dual Button Layout */}
+        {/* 4. Stacked Dual Button Layout (One Orange, One White) */}
         <div className="flex flex-col items-center gap-3 w-full max-w-sm sm:max-w-xs mx-auto">
           
-          {/* Top Button: Solid Black */}
+          {/* Top Button: Primary Terracotta Orange */}
           <a
             href="#services-grid"
-            className="font-3 w-full py-4 sm:py-4.5 bg-[#241815] text-white text-[11px] font-bold tracking-[0.22em] uppercase hover:bg-[#B45338] transition-colors duration-300 shadow-sm flex items-center justify-center text-center"
+            className="font-3 w-full py-4 sm:py-4.5 bg-[#B45338] text-white text-[11px] font-bold tracking-[0.22em] uppercase rounded-md border border-[#B45338] hover:bg-white hover:text-[#B45338] transition-colors duration-300 shadow-sm flex items-center justify-center text-center"
           >
             VIEW FULL MENU
           </a>
 
-          {/* Bottom Button: Outlined */}
+          {/* Bottom Button: Clean White Background */}
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-3 w-full py-4 sm:py-4.5 border border-[#241815] bg-[#FDF8F5] text-[#241815] text-[11px] font-bold tracking-[0.22em] uppercase hover:bg-[#241815] hover:text-white transition-all duration-300 shadow-xs flex items-center justify-center text-center"
+            className="font-3 w-full py-4 sm:py-4.5 bg-white text-[#B45338] text-[11px] font-bold tracking-[0.22em] uppercase rounded-md border border-[#B45338] hover:bg-[#B45338] hover:text-white transition-colors duration-300 shadow-sm flex items-center justify-center text-center"
           >
             RESERVE ON WHATSAPP
           </a>

@@ -166,7 +166,7 @@ export default function ContactSection() {
             <div className="pt-2 flex justify-center sm:justify-start">
               <button
                 type="submit"
-                className="font-3 px-8 py-3 bg-[#241815] text-white text-[10px] font-bold tracking-[0.25em] uppercase hover:bg-[#B45338] transition-colors duration-300 shadow-md cursor-pointer"
+                className="font-2 px-8 py-3 bg-[#B45338] text-white text-[10px] font-bold tracking-[0.25em] uppercase hover:bg-[#ffffff] hover:text-[#B45338] hover:border hover:border[#B45338]  transition-colors duration-300 rounded-sm cursor-pointer"
               >
                 SEND
               </button>
@@ -187,7 +187,7 @@ export default function ContactSection() {
         {/* ========================================================================= */}
         <div className="lg:col-span-5 relative w-full min-h-[440px] sm:min-h-[520px] lg:min-h-full bg-[#EADCCE] border-t lg:border-t-0 lg:border-l border-[#EADCCE]">
           <Image
-            src="https://robpeetoom.com/cdn/shop/files/Rp4515BWnew.jpg?v=1769674632&width=1070"
+            src="/contact.jpg"
             alt="Avoca Whitefield Luxury Chandelier & Botanical Display"
             fill
             className="object-cover object-[center_30%]"

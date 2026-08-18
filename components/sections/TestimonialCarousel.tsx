@@ -24,7 +24,7 @@ const TESTIMONIALS: Testimonial[] = [
       '“So happy I found Avoca Whitefield! Anyone with textured hair knows how hard it is to find someone you trust. It took me years in Bangalore to finally find a salon that gets both color and hair health right. The Davines scalp therapy left my hair softer than it has ever felt, and the team is so genuinely professional. If you are looking for a salon you can trust, look no further!”',
     client: 'Ananya S.',
     service: 'Davines Scalp Spa & Global Tint',
-    imageSrc: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=2000&q=85',
+    imageSrc: '/test1.jpg',
     imageAlt: 'Avoca Whitefield Boutique Shelf and Product Bar',
   },
   {
@@ -35,7 +35,7 @@ const TESTIMONIALS: Testimonial[] = [
       '“The Creative Director at Avoca took the time to study my hair texture and face shape before even touching a pair of scissors. The sun-kissed French Balayage turned out seamlessly blended without any brassy tones. The whole ambiance is unhurried, calm, and feels like a private sanctuary away from Whitefield traffic.”',
     client: 'Rhea M.',
     service: 'Bespoke Balayage & Cut',
-    imageSrc: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=2000&q=85',
+    imageSrc: '/test2.jpg',
     imageAlt: 'Avoca Styling Station and Hair Artistry',
   },
   {
@@ -46,7 +46,7 @@ const TESTIMONIALS: Testimonial[] = [
       '“The 7-step Algae Marine Pedicure and Rosemary essential oil massage were pure luxury. You can immediately tell they only use premium, clean products. From the soothing wash basins to the cat-eye gel nails, every detail was executed with total perfection. Avoca is my new regular self-care ritual!”',
     client: 'Pooja K.',
     service: 'Algae Marine Mani-Pedi & Nails',
-    imageSrc: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=2000&q=85',
+    imageSrc: '/test3.jpg',
     imageAlt: 'Avoca Luxury Salon Treatment Suite',
   },
 ];

@@ -202,7 +202,7 @@ export default function HairServicesAccordion() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-3 inline-block px-10 py-4.5 bg-[#241815] text-white text-[11px] font-bold tracking-[0.22em] uppercase hover:bg-[#B45338] transition-colors duration-300 shadow-sm text-center"
+              className="font-3 inline-block px-10 py-4.5 bg-[#B45338] text-white text-[11px] font-bold tracking-[0.22em] uppercase hover:bg-[#ffffff] hover:text-[#B45338] hover:border-[#B45338] hover:border rounded-sm transition-colors duration-300 shadow-sm text-center"
             >
               BOOK YOUR APPOINTMENT
             </a>
@@ -214,7 +214,7 @@ export default function HairServicesAccordion() {
         <div className="lg:col-span-6 w-full h-[520px] sm:h-[620px] lg:h-[740px] relative rounded-none overflow-hidden group shadow-md border border-[#EADCCE]">
           
           <Image
-            src="https://robpeetoom.com/cdn/shop/files/Glossabsolu_Robpeetoom_APR253645.jpg?v=1770197154&width=1024"
+            src="/passion.jpg"
             alt="Avoca Salon Dynamic Color & Styling Station"
             fill
             priority

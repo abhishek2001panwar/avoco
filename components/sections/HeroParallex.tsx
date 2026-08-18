@@ -21,43 +21,34 @@ export default function HeroParallax() {
       ref={containerRef}
       className="relative min-h-[92vh] sm:min-h-screen w-full flex flex-col justify-end items-center overflow-hidden px-4 sm:px-6 pb-12 sm:pb-16 md:pb-20 text-center"
     >
-      {/* 1. Infinite Background Animation */}
+      {/* 1. Fixed Unresponsive Background Layer */}
       <motion.div
         style={{ y: yBackground }}
-        initial={{ scale: 1.25, opacity: 0 }}
+        initial={{ opacity: 0 }}
         animate={{
-          scale: 1.1,
           opacity: 1,
-          transition: { duration: 2, ease: [0.16, 1, 0.3, 1] },
+          transition: { duration: 1.5, ease: [0.16, 1, 0.3, 1] },
         }}
-        className="absolute inset-0 -top-28 -bottom-28 w-full h-[140%] pointer-events-none will-change-transform"
+        className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden"
       >
-        <motion.div
-          animate={{
-            scale: [1.1, 1.14, 1.1],
-          }}
-          transition={{
-            duration: 16,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          className="w-full h-full relative"
-        >
+        {/* Fixed Non-Responsive Image Anchor */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-w-[1440px] w-[1440px] h-[1000px] min-h-[1000px]">
           <Image
-            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2200&q=85"
+            src="/hero.jpg"
             alt="Avoca Whitefield Salon Team & Atmosphere"
             fill
             priority
+            unoptimized
             className="object-cover object-[center_28%]"
           />
-        </motion.div>
+        </div>
       </motion.div>
 
       {/* 2. Overlays */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#241815]/60 via-black/30 to-[#241815]/85 pointer-events-none"></div>
       <div className="absolute inset-0 bg-[#B45338]/15 mix-blend-multiply pointer-events-none"></div>
 
-      {/* 3. Bottom-Center Content (Exact Original Placement) */}
+      {/* 3. Bottom-Center Content */}
       <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center justify-center">
         
         {/* Headline */}

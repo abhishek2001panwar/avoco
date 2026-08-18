@@ -8,7 +8,7 @@ export default function AboutPassion() {
         {/* 1. Left Side: Original Stylist / Team Image */}
         <div className="relative w-full min-h-[420px] sm:min-h-[520px] lg:min-h-full bg-[#EADCCE]">
           <Image
-            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=85"
+            src="/hair1.JPG"
             alt="Avoca Whitefield Senior Stylists and Hair Artists"
             fill
             priority
@@ -44,11 +44,11 @@ export default function AboutPassion() {
             </p>
           </div>
 
-          {/* Solid Black Rectangular Button */}
+          {/* Terracotta Orange Rounded-MD Button */}
           <div>
             <a
-              href="#services"
-              className="font-3 inline-block px-10 py-4 bg-[#241815] text-white text-[11px] font-bold tracking-[0.22em] uppercase hover:bg-[#B45338] transition-colors duration-300 shadow-sm"
+              href="#services-grid"
+              className="font-3 inline-block px-10 py-4 bg-[#B45338] text-white text-[11px] font-bold tracking-[0.22em] uppercase rounded-md border border-[#B45338] hover:bg-white hover:text-[#B45338] transition-colors duration-300 shadow-sm"
             >
               VIEW OUR SERVICES
             </a>
