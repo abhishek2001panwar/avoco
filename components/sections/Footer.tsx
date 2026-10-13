@@ -32,32 +32,33 @@ export default function Footer() {
   return (
     <footer id="contact" className="w-full bg-[#18100E] text-[#F5EDE6] border-t border-[#B45338]/30 selection:bg-[#B45338] selection:text-white">
       
-      {/* 1. AGENCY STYLE STATEMENT MARQUEE / HERO CTA */}
-      <div className="w-full border-b border-[#F5EDE6]/10 px-6 sm:px-12 lg:px-20 py-16 sm:py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-          <div className="max-w-3xl">
-            <span className="font-3 text-[10px] sm:text-xs tracking-[0.35em] uppercase text-[#E8A593] font-semibold block mb-4">
-              Bespoke Salon Sanctuary • Whitefield, Bengaluru
-            </span>
-            <h2 className="font-1 text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] text-white tracking-tight">
-              Ready for your <br />
-              <span className="italic text-[#E8A593]">hair transformation?</span>
-            </h2>
-          </div>
+   {/* 1. AGENCY STYLE STATEMENT MARQUEE / HERO CTA */}
+<div className="w-full border-b border-[#F5EDE6]/10 px-6 sm:px-12 lg:px-20 py-16 sm:py-20 lg:py-24">
+  <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+    <div className="max-w-3xl">
+      <h2 className="font-1 text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] text-white tracking-tight">
+        Your next good hair day <br />
+        <span className="italic text-[#E8A593]">starts here.</span>
+      </h2>
+      <p className="font-2 text-sm sm:text-base md:text-lg text-[#F5EDE6]/80 font-light mt-6 leading-relaxed">
+        Walk in or book ahead. <br className="hidden sm:inline" />
+        Either way - we&apos;re ready for you.
+      </p>
+    </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 px-8 sm:px-10 py-4.5 sm:py-5 bg-[#B45338] text-white text-xs font-3 font-bold tracking-[0.25em] uppercase rounded-md border border-[#B45338] hover:bg-white hover:text-[#B45338] transition-all duration-300 shadow-xl"
-            >
-              <span>BOOK APPOINTMENT</span>
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-          </div>
-        </div>
-      </div>
+    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group inline-flex items-center gap-3 px-8 sm:px-10 py-4.5 sm:py-5 bg-[#B45338] text-white text-xs font-3 font-bold tracking-[0.25em] uppercase rounded-md border border-[#B45338] hover:bg-white hover:text-[#B45338] transition-all duration-300 shadow-xl"
+      >
+        <span>BOOK APPOINTMENT</span>
+        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+      </a>
+    </div>
+  </div>
+</div>
 
       {/* 2. MAIN 4-COLUMN ARCHITECTURAL GRID */}
       <div className="w-full px-6 sm:px-12 lg:px-20 py-16 lg:py-20">

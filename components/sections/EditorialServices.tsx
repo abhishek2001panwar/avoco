@@ -16,12 +16,12 @@ interface ServiceItem {
 }
 
 const CATEGORIES = [
-  { id: 'hair', label: 'Hair Sculpting', count: '03' },
-  { id: 'nails', label: 'Nail Couture', count: '03' },
+  { id: 'hair', label: 'Hair ', count: '03' },
+  { id: 'nails', label: 'Nail ', count: '03' },
   { id: 'skin', label: 'Skin', count: '03' },
+  { id: 'beauty', label: 'Makeup', count: '03' },
   { id: 'body', label: 'Body Rituals', count: '03' },
  
-   { id: 'beauty', label: 'Beauty Essentials', count: '03' },
 ];
 
 const SERVICES: ServiceItem[] = [
@@ -330,7 +330,7 @@ export default function EditorialServices() {
             </h2>
           </div>
           <p className="font-2 text-xs sm:text-sm text-[#73615C] font-light max-w-sm">
-            Curated rituals powered by Italian Davines phytoceuticals, Spanish Casmara oxygen formulations, and bespoke artistry.
+Everything you need. Nothing you don't.
           </p>
         </div>
 

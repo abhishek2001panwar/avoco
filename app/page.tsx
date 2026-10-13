@@ -18,8 +18,8 @@ function page() {
      <Navbar />
      <HeroParallax />
      <SignatureHeadSpa />
-     <EditorialServices/>
      <AboutPassion />
+     <EditorialServices/>
      <HairServicesAccordion />
      <DryBarAndBrows />
      <TestimonialCarousel/>

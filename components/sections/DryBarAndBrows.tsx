@@ -15,92 +15,56 @@ interface AccordionItem {
 
 const SERVICES_DATA: AccordionItem[] = [
   {
-    id: 'drybar',
-    title: 'Luxury Dry Bar & Styling',
+    id: 'hair',
+    title: 'Hair',
     items: [
       {
-        name: 'Signature Blow-dry (Straight / In or Out Curls)',
-        desc: 'Voluminous bouncy finish or high-gloss straight blowout tailored to your occasion.',
-      },
-      {
-        name: 'Wash & Blastdry',
-        desc: 'Scalp cleansing with Italian botanical care followed by a fast high-speed blastdry.',
-      },
-      {
-        name: 'Thermal Ironing & Textured Tongs',
-        desc: 'Precision sleek flat iron finish or glamorous defined waves.',
-      },
-    ],
-  },
-  {
-    id: 'brows',
-    title: 'Brows & Precision Threading',
-    items: [
-      {
-        name: 'Eyebrow Shaping & Contouring',
-        desc: 'High-precision facial threading tailored to frame your eyes and bone structure.',
-      },
-      {
-        name: 'Upper Lip & Chin Threading',
-        desc: 'Gentle, fast, and smooth facial hair removal.',
-      },
-      {
-        name: 'Forehead & Side Locks',
-        desc: 'Clean hairline contouring and refined cheek framing.',
+        name: 'Precision Styling & Hair Rituals',
+        desc: 'From a precision cut to a full Davines hair spa  - every service starts with a consultation. We read your hair before we touch it.',
       },
     ],
   },
   {
     id: 'skin',
-    title: 'Prestige Facials & Skin Glow',
+    title: 'Skin',
     items: [
       {
-        name: 'Casmara 24K Gold Brightening Facial',
-        desc: 'Multi-vitamin formula with 24-carat gold peel-off mask restoring immediate youthful radiance.',
-      },
-      {
-        name: 'Casmara Pure Oxygen Purifying Facial',
-        desc: 'Triples cellular oxygenation and deeply purifies congested, stressed skin.',
-      },
-      {
-        name: 'O3+ White Brightening & Seaweed Rituals',
-        desc: 'Marine algae and antioxidant-rich infusions that even tone and boost hydration.',
-      },
-      {
-        name: 'Basic Skin Cleanup',
-        desc: 'Deep extraction and pore cleansing to restore natural skin texture.',
+        name: 'Prestige Facials & Treatments',
+        desc: 'Casmara prestige facials. Basic cleanups. Advanced treatments. Tailored to your skin type, your concerns, your life.',
       },
     ],
   },
   {
-    id: 'waxing',
-    title: 'Gentle Face & Body Waxing',
+    id: 'nails',
+    title: 'Nails',
     items: [
       {
-        name: 'Facial Waxing (Full Face / Jawline / Side Locks)',
-        desc: 'Ultra-gentle peel wax suited for sensitive skin, leaving a velvet-soft finish.',
+        name: 'Nails & Precision Care',
+        desc: 'Gel. Extensions. Nail art. Manicures. Pedicures. The kind that makes you keep looking at your hands.',
       },
+    ],
+  },
+  {
+    id: 'makeup',
+    title: 'Makeup',
+    items: [
       {
-        name: 'Full Body, Arms & Legs Waxing',
-        desc: 'Silky smooth exfoliation paired with soothing post-wax hydration.',
-      },
-      {
-        name: 'Brazilian & Bikini Contour',
-        desc: 'Hygienic, comfortable, and meticulous private care.',
+        name: 'Artistry & Styling',
+        desc: "For the days that matter. And the ones that don't need a reason.",
       },
     ],
   },
 ];
 
 export default function DryBarAndBrows() {
-  const [openId, setOpenId] = useState<string | null>('drybar');
+  const [openId, setOpenId] = useState<string | null>('hair');
 
   const toggleSection = (id: string) => {
     setOpenId(openId === id ? null : id);
   };
 
   const whatsappUrl =
-    "https://wa.me/919187537735?text=Hi%20Avoca%20Whitefield,%20I'd%20like%20to%20book%20Brow,%20Dry%20Bar%20or%20Skin%20Services";
+    "https://wa.me/919187537735?text=Hi%20Avoca%20Whitefield,%20I'd%20like%20to%20book%20an%20Appointment";
 
   return (
     <section className="relative w-full bg-[#F5EDE6] pt-8 sm:pt-12 md:pt-16 pb-14 sm:pb-20 md:pb-28 overflow-hidden border-b border-[#EADCCE]">
@@ -130,7 +94,7 @@ export default function DryBarAndBrows() {
           {[1, 2, 3, 4].map((idx) => (
             <div key={idx} className="flex items-center flex-shrink-0">
               <span className="font-1 text-2xl sm:text-4xl md:text-6xl lg:text-[72px] font-normal text-[#241815] tracking-tight leading-none opacity-90 px-4 sm:px-8">
-                Now offering Brow, Dry Bar & Skin Services
+                Hair. Skin. Nails. Makeup. Everything you need.
               </span>
               <span className="text-[#B45338] text-base sm:text-2xl md:text-3xl font-1 italic px-2 sm:px-4">
                 •
@@ -151,7 +115,7 @@ export default function DryBarAndBrows() {
                 {/* Eyebrow Header */}
                 <div className="text-center mb-5 sm:mb-6">
                   <span className="font-3 text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.25em] uppercase text-[#73615C] font-semibold border-b border-[#73615C] pb-0.5 inline-block">
-                    VIEW OUR BROW & DRY BAR SERVICES
+                    EVERYTHING YOU NEED. NOTHING YOU DON&apos;T.
                   </span>
                 </div>
 

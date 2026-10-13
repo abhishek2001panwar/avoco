@@ -1,7 +1,8 @@
 'use client';
 
+import { useRef } from 'react';
 import Image from 'next/image';
-import { motion, type Variants } from 'framer-motion';
+import { motion, useScroll, useTransform, type Variants } from 'framer-motion';
 
 const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -10,14 +11,14 @@ const containerVariants: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.14,
+      staggerChildren: 0.12,
       delayChildren: 0.08,
     },
   },
 };
 
 const fadeUpText: Variants = {
-  hidden: { opacity: 0, y: 32, filter: 'blur(6px)' },
+  hidden: { opacity: 0, y: 36, filter: 'blur(8px)' },
   visible: {
     opacity: 1,
     y: 0,
@@ -27,31 +28,61 @@ const fadeUpText: Variants = {
 };
 
 const imageReveal: Variants = {
-  hidden: { opacity: 0, y: 35, scale: 0.96 },
+  hidden: { opacity: 0, y: 40, scale: 0.94, filter: 'blur(6px)' },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 1.2, ease: LUXURY_EASE },
+    filter: 'blur(0px)',
+    transition: { duration: 1.25, ease: LUXURY_EASE },
   },
 };
 
 export default function SignatureHeadSpa() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const showcaseRef = useRef<HTMLDivElement>(null);
+
+  // Scroll progress for drawing the decorative lines & parallax
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const { scrollYProgress: showcaseProgress } = useScroll({
+    target: showcaseRef,
+    offset: ['start 85%', 'end 35%'],
+  });
+
+  // Animated scroll-drawn line expansions
+  const headerLineWidth = useTransform(scrollYProgress, [0.15, 0.45], ['0%', '100%']);
+  const showcaseLineScale = useTransform(showcaseProgress, [0, 0.6], [0, 1]);
+  const stampY = useTransform(scrollYProgress, [0, 1], [-20, 30]);
+
   const whatsappUrl =
     "https://wa.me/919187537735?text=Hi%20Avoca%20Whitefield,%20I'd%20like%20to%20book%20the%20Davines%20Scalp%20Spa%20Ritual";
 
   return (
     <section
+      ref={sectionRef}
       id="davines"
       className="relative bg-[#FDF8F5] py-20 sm:py-24 md:py-32 px-4 sm:px-6 overflow-hidden border-b border-[#EADCCE]"
     >
-      {/* 1. Floating Rosette / Stamp Badge (Top-Left) */}
+      {/* Scroll-Revealed Elegant Top Accent Line */}
+      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-[#EADCCE]/30 overflow-hidden pointer-events-none">
+        <motion.div
+          style={{ width: headerLineWidth }}
+          className="h-full bg-gradient-to-r from-transparent via-[#B45338] to-transparent mx-auto"
+        />
+      </div>
+
+      {/* 1. Floating Rosette / Stamp Badge (Top-Left) with Parallax */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.7, rotate: -15 }}
+        style={{ y: stampY }}
+        initial={{ opacity: 0, scale: 0.6, rotate: -25 }}
         whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
         viewport={{ once: true, margin: '-50px' }}
-        transition={{ duration: 1.2, ease: LUXURY_EASE }}
-        className="absolute top-10 left-6 sm:left-12 lg:left-24 hidden md:block z-10"
+        transition={{ duration: 1.3, ease: LUXURY_EASE }}
+        className="absolute top-10 left-6 sm:left-12 lg:left-24 hidden md:block z-10 will-change-transform"
       >
         <a
           href={whatsappUrl}
@@ -85,29 +116,69 @@ export default function SignatureHeadSpa() {
         {/* Main Title (font-1 Migra) */}
         <motion.h2
           variants={fadeUpText}
-          className="font-1 text-3xl sm:text-4xl md:text-5xl lg:text-[62px] font-normal leading-[1.15] text-[#241815] mb-6"
+          className="font-1 text-3xl sm:text-4xl md:text-5xl lg:text-[60px] font-normal leading-[1.15] text-[#241815] mb-6 sm:mb-8"
         >
-          <span className="font-1 uppercase tracking-wider text-xl sm:text-3xl md:text-4xl">
-            SIGNATURE
-          </span>{' '}
-          Davines Scalp & Hair Ritual<br />
-          <span className="font-1 italic">by Avoca Whitefield</span>
+          Not every salon uses Davines.
+          <br />
+          <span className="font-1 italic text-[#B45338]">
+            We built our hair menu around it.
+          </span>
         </motion.h2>
 
-        {/* Descriptive Copy (font-2) */}
-        <motion.p
-          variants={fadeUpText}
-          className="font-2 text-[#73615C] text-xs sm:text-sm md:text-[15px] font-light leading-relaxed max-w-2xl mx-auto mb-12 sm:mb-16 px-2 sm:px-4"
-        >
-          Formulated in Parma, Italy, Davines combines 100% paraben- and silicone-free botanical
-          formulas with active phytoceuticals. Experience targeted scalp solutions for thinning hair,
-          seasonal hair fall, dry scalp, and oil rebalancing, infused with antioxidant-rich Amazonian
-          Roucou OI oil.
-        </motion.p>
+        {/* Center Ornamental Hairline appearing on scroll */}
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          whileInView={{ scaleX: 1, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.1, ease: LUXURY_EASE, delay: 0.3 }}
+          className="w-24 sm:w-32 h-[1px] bg-[#B45338]/40 mx-auto mb-8 sm:mb-10 origin-center"
+        />
 
-        {/* 3. Side-by-Side 2-Column Photo Showcase (Clean Image Layout, No Card Box Wrapper) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 max-w-4xl mx-auto mb-12 sm:mb-16 text-left">
-          
+        {/* Narrative & Descriptive Copy (font-2) */}
+        <div className="max-w-xl sm:max-w-2xl mx-auto space-y-4 px-4 sm:px-6 mb-12 sm:mb-16">
+          <motion.p
+            variants={fadeUpText}
+            className="font-2 text-[#73615C] text-[13px] sm:text-[15px] md:text-base font-light leading-relaxed sm:leading-[1.75] text-balance"
+          >
+            Italian luxury haircare. Paraben-free. Silicone-free. Sustainable. Used by the best salons in the world.
+          </motion.p>
+
+          <motion.p
+            variants={fadeUpText}
+            className="font-2 text-[#73615C] text-[13px] sm:text-[15px] md:text-base font-light leading-relaxed sm:leading-[1.75] text-balance"
+          >
+            At Avoca, we don&apos;t just stock Davines.{' '}
+            <strong className="font-medium text-[#241815]">We prescribe it.</strong>
+          </motion.p>
+
+          <motion.p
+            variants={fadeUpText}
+            className="font-2 text-[#73615C] text-[13px] sm:text-[15px] md:text-base font-light leading-relaxed sm:leading-[1.75] text-balance"
+          >
+            Your stylist reads your hair  - then picks the treatment that&apos;s actually right for you.
+          </motion.p>
+
+          <motion.p
+            variants={fadeUpText}
+            className="font-3 text-xs sm:text-[13px] tracking-[0.2em] uppercase font-bold text-[#241815] pt-2"
+          >
+            No guessing. No generics. Just results.
+          </motion.p>
+        </div>
+
+        {/* 3. Side-by-Side 2-Column Photo Showcase with Scroll Accent Lines */}
+        <div
+          ref={showcaseRef}
+          className="relative grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 max-w-4xl mx-auto mb-12 sm:mb-16 text-left"
+        >
+          {/* Subtle Dynamic Line Running Across the Top of Images */}
+          <div className="hidden md:block absolute -top-4 left-0 right-0 h-[1px] bg-transparent overflow-hidden">
+            <motion.div
+              style={{ scaleX: showcaseLineScale }}
+              className="w-full h-full bg-gradient-to-r from-transparent via-[#EADCCE] to-transparent origin-left"
+            />
+          </div>
+
           {/* Option 1 Column: Phytoceutical Scalp Therapy */}
           <motion.div variants={imageReveal} className="flex flex-col items-center group">
             <div className="relative aspect-[4/3] w-full overflow-hidden shadow-xs bg-[#F5EDE6] border border-[#EADCCE]">
@@ -118,6 +189,9 @@ export default function SignatureHeadSpa() {
                 className="object-cover group-hover:scale-105 transition-transform duration-700 brightness-[1.01]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
+
+              {/* Shimmer light pass on image hover */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
             </div>
 
             {/* Caption */}
@@ -142,6 +216,9 @@ export default function SignatureHeadSpa() {
                 className="object-cover group-hover:scale-105 transition-transform duration-700 brightness-[1.02] contrast-[1.03]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
+
+              {/* Shimmer light pass on image hover */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
             </div>
 
             {/* Caption */}
@@ -157,9 +234,17 @@ export default function SignatureHeadSpa() {
             </div>
           </motion.div>
 
+          {/* Animated Scroll Line at the Bottom of Showcase */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 1.2, ease: LUXURY_EASE }}
+            className="col-span-1 md:col-span-2 h-[1px] bg-gradient-to-r from-transparent via-[#EADCCE] to-transparent origin-center mt-2"
+          />
         </div>
 
-        {/* 4. Stacked Dual Button Layout (Matching Previous Dimensions & Styling) */}
+        {/* 4. Stacked Dual Button Layout */}
         <motion.div
           variants={fadeUpText}
           className="flex flex-col items-center gap-3 w-full max-w-sm sm:max-w-xs mx-auto"
@@ -167,9 +252,9 @@ export default function SignatureHeadSpa() {
           {/* Top Button: Primary Terracotta Orange */}
           <motion.a
             href="#services-grid"
-            whileHover={{ scale: 1.02 }}
+            whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
-            className="font-3 w-full py-4 sm:py-4.5 bg-[#B45338] text-white text-[11px] font-bold tracking-[0.22em] uppercase rounded-md border border-[#B45338] hover:bg-white hover:text-[#B45338] transition-colors duration-300 shadow-sm flex items-center justify-center text-center"
+            className="font-3 w-full py-4 sm:py-4.5 bg-[#B45338] text-white text-[11px] font-bold tracking-[0.22em] uppercase rounded-md border border-[#B45338] hover:bg-white hover:text-[#B45338] transition-all duration-300 shadow-sm flex items-center justify-center text-center"
           >
             VIEW FULL MENU
           </motion.a>
@@ -179,14 +264,13 @@ export default function SignatureHeadSpa() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.02 }}
+            whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
-            className="font-3 w-full py-4 sm:py-4.5 bg-white text-[#B45338] text-[11px] font-bold tracking-[0.22em] uppercase rounded-md border border-[#B45338] hover:bg-[#B45338] hover:text-white transition-colors duration-300 shadow-sm flex items-center justify-center text-center"
+            className="font-3 w-full py-4 sm:py-4.5 bg-white text-[#B45338] text-[11px] font-bold tracking-[0.22em] uppercase rounded-md border border-[#B45338] hover:bg-[#B45338] hover:text-white transition-all duration-300 shadow-sm flex items-center justify-center text-center"
           >
             RESERVE ON WHATSAPP
           </motion.a>
         </motion.div>
-
       </motion.div>
     </section>
   );
